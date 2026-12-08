@@ -1,5 +1,7 @@
-export interface MySQLConnectionRequest {
-  database_type: 'mysql'
+export type DatabaseType = 'mysql' | 'postgresql' | 'sqlserver'
+
+export interface DatabaseConnectionRequest {
+  database_type: DatabaseType
   host: string
   port: number
   database: string
@@ -9,7 +11,7 @@ export interface MySQLConnectionRequest {
 
 export interface ConnectionTestResponse {
   success: true
-  database_type: 'mysql'
+  database_type: DatabaseType
   message: string
 }
 
@@ -24,9 +26,11 @@ export interface RelationshipInfo {
   column: string
   referenced_table: string
   referenced_column: string
+  referenced_schema: string | null
 }
 
 export interface TableInfo {
+  schema: string
   name: string
   kind: 'table' | 'view'
   columns: ColumnInfo[]
@@ -35,11 +39,12 @@ export interface TableInfo {
 
 export interface SchemaResponse {
   database: string
+  schemas: string[]
   tables: TableInfo[]
 }
 
 export interface ActiveConnection {
-  databaseType: 'MySQL'
+  databaseType: 'MySQL' | 'PostgreSQL' | 'SQL Server'
   host: string
   port: number
   database: string

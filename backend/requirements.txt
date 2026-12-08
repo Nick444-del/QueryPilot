@@ -4,3 +4,5 @@ SQLAlchemy==2.1.9
 PyMySQL[rsa]==1.2.4
 pydantic-settings==2.16.4
 python-dotenv==1.2.4
+psycopg[binary]==3.3.9
+mssql-python==1.19.0
